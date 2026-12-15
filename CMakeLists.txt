@@ -1,3 +1,4 @@
+cmake_minimum_required(VERSION 3.5)
 project(ApiJsClient NONE) # NONE - don't enable and search for a C++ compiler - works faster
 
 # Add targets
