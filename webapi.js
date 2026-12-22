@@ -635,6 +635,7 @@
                     detectedLang: parameters.detectedLang,
                     enforceAI: parameters.enforceAI || this.getOption('enforceAI'),
                     checkKit: this.getOption('checkKit'),
+                    containerType: this.getOption('containerType'),
                     type: parameters.type,
                     category: parameters.category,
                     rule: parameters.rule || '',
@@ -643,7 +644,8 @@
                     prompt: parameters.prompt,
                     suggestions: parameters.suggestions,
                     probability: parameters.probability,
-                    responseTime: parameters.responseTime
+                    responseTime: parameters.responseTime,
+                    comment: parameters.comment
                 },
                     parameters
                 );
