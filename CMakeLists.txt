@@ -12,4 +12,10 @@ add_custom_command(
 )
 
 # this line is required to build WebApi on INSTALL step invocation only (to avoid double building)
-install(CODE "execute_process(COMMAND \"${CMAKE_COMMAND}\" --build \"${CMAKE_CURRENT_BINARY_DIR}\" --target WebApi)")
+# execute_process() ignores a failed command, so check its result to stop the build when npm fails
+install(CODE "
+	execute_process(COMMAND \"${CMAKE_COMMAND}\" --build \"${CMAKE_CURRENT_BINARY_DIR}\" --target WebApi RESULT_VARIABLE BUILD_RESULT)
+	if(NOT BUILD_RESULT EQUAL 0)
+		message(FATAL_ERROR \"WebApi build failed: \${BUILD_RESULT}\")
+	endif()
+")
